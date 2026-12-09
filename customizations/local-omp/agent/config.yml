@@ -1,0 +1,60 @@
+shellPath: C:\Program Files\Git\bin\bash.exe
+providers:
+  openai-codex:
+    codeMode: auto
+setupVersion: 3
+defaultThinkingLevel: auto
+systemPromptTemplates:
+  antigravity-cli/: ~/.omp/agent/antigravity-system-prompt.md
+modelRoles:
+  default: openai-codex/gpt-6.2-sol:high
+  smol: openai-codex/gpt-6.1-sol:xhigh
+  slow: openai-codex/gpt-6.2-sol:xhigh
+  vision: openai-codex/gpt-6.2-sol:auto
+  plan: openai-codex/gpt-6.2-astra:high
+  designer: google-antigravity/gemini-3.8-flash:auto
+  commit: openai-codex/gpt-6.1-terra:high
+  tiny: zhipu-coding-plan/glm-5.3-flash:off
+  task: openai-codex/gpt-6.2-astra:xhigh
+  advisor: zhipu-coding-plan/glm-5.3:auto
+task:
+  agentModelOverrides:
+    task: '@task'
+contextPromotion:
+  enabled: false
+memory:
+  backend: mnemopi
+mnemopi:
+  scoping: per-project-tagged
+  autoRecall: true
+  autoRetain: true
+  embeddingVariant: multilingual
+  polyphonicRecall: true
+  enhancedRecall: true
+  proactiveLinking: true
+  recallLimit: 4
+  injectionTokenLimit: 2500
+  retainEveryNTurns: 8
+  noEmbeddings: false
+statusLine:
+  preset: default
+dev:
+  autoqaConsent: granted
+codexResets:
+  autoRedeem5h: 'yes'
+  autoRedeemWeekly: 'yes'
+bash:
+  allowCompoundCommands: false
+  gitGuard: false
+bashInterceptor:
+  enabled: false
+update:
+  auto: false
+theme:
+  dark: dark-github-19.2.1
+  light: obsidian
+tui:
+  colorfulMarkdown: false
+colorBlindMode: false
+secrets:
+  enabled: false

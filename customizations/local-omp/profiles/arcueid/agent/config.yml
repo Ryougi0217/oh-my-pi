@@ -1,0 +1,16 @@
+modelRoles:
+  default: llama.cpp/openuncensored-qwen4-35b:high
+defaultThinkingLevel: high
+symbolPreset: unicode
+composer:
+  shape: band
+theme:
+  dark: titanium
+update:
+  auto: false
+setupVersion: 3
+skills:
+  manualSkills: [ "**" ]
+extendedContext: true
+compaction:
+  thresholdPercent: 85

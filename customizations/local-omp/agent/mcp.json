@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+    "fofa": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "${FOFA_MCP_SCRIPT}"
+      ],
+      "timeout": 45000,
+      "enabled": false
+    },
+    "pw": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLAYWRIGHT_MCP_CLI}",
+        "--browser=chrome",
+        "--caps=vision,pdf"
+      ],
+      "timeout": 120000,
+      "enabled": false
+    },
+    "ghidra": {
+      "type": "stdio",
+      "command": "ghidra-mcp",
+      "args": [
+        "--ghidra-server",
+        "http://127.0.0.1:8085/"
+      ],
+      "timeout": 120000,
+      "enabled": false
+    }
+  }
+}

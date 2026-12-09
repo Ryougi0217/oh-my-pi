@@ -1,0 +1,25 @@
+providers:
+  llama.cpp:
+    baseUrl: http://127.0.0.1:39761/v1
+    api: openai-completions
+    auth: none
+    discovery:
+      type: llama.cpp
+    modelOverrides:
+      openuncensored-qwen4-35b:
+        contextWindow: 32768
+        thinking:
+          mode: effort
+          efforts: [low, high, xhigh]
+          defaultLevel: high
+          requiresEffort: false
+        compat:
+          thinkingFormat: qwen-chat-template
+          qwenTemplateReasoningEffort: true
+          reasoningDisableMode: qwen-template-false
+          omitReasoningEffort: true
+          whenThinking:
+            extraBody:
+              temperature: 1.0
+              top_p: 0.95
+              top_k: 20

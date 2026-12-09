@@ -1,0 +1,7 @@
+providers:
+  9527code:
+    baseUrl: https://example.invalid/v1
+    api: openai-completions
+    apiKey: OMP_9527CODE_API_KEY
+    discovery:
+      type: openai-models-list
