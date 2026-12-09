@@ -23,7 +23,7 @@ import {
 import { GALLERY_NOW } from "./gallery-fixtures/status-facts";
 import { captureGalleryScreenshots } from "./gallery-screenshot";
 
-import { cfgColorBlindMode, cfgSymbolPreset, cfgThemeDark, cfgThemeLight } from "../modes/settings";
+import { cfgColorBlindMode, cfgSymbolPreset, cfgThemeDark, cfgThemeLight, cfgTuiColorDepth } from "../modes/settings";
 import { initTheme } from "../ui/theme/service";
 import { currentTheme } from "@oh-my-pi/pi-tui/theme/runtime";
 import { bold } from "@oh-my-pi/pi-tui/theme/theme";
@@ -245,13 +245,11 @@ export async function renderGallerySurfaceSections(
 /** Render the gallery to stdout, or with `screenshot` capture it as PNG(s) via VHS. */
 export async function runGalleryCommand(args: GalleryCommandArgs): Promise<void> {
 	const settingsInstance = await Settings.init();
-	// Screenshots must carry exact theme RGB regardless of how the invoking
-	// terminal advertises its color support, so force truecolor before the theme
-	// (and therefore every SGR escape it emits) is built.
-	if (args.screenshot) process.env.COLORTERM = "truecolor";
+	// Screenshots must carry exact theme RGB regardless of terminal detection.
 	initTheme({
 		symbolPreset: cfgSymbolPreset.get(settingsInstance),
 		colorBlindMode: cfgColorBlindMode.get(settingsInstance),
+		colorDepth: args.screenshot ? "truecolor" : cfgTuiColorDepth.get(settingsInstance),
 		dark: cfgThemeDark.get(settingsInstance),
 		light: cfgThemeLight.get(settingsInstance),
 	});

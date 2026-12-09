@@ -171,6 +171,8 @@ Var reference behavior:
 
 The color depth (`ColorDepth`: `truecolor`, `256` or `16`) comes from the terminal's capabilities (`depthOf()` in `packages/tui/src/theme/color.ts`). The theme service follows the terminal driver's capabilities (probed, refined as replies arrive). Before a driver runs, and in CLI commands, it uses the capabilities the environment implies (`capabilitiesFromEnv()`: terminal identity, `COLORTERM`, `WT_SESSION`, `TERM`).
 
+Set `tui.colorDepth: truecolor` (Appearance → Theme → Terminal Color Depth) if your terminal supports 24-bit color but omp cannot detect it. This affects only omp's terminal rendering and does not change the shell environment or the selected light/dark theme. The default, `auto`, follows detection.
+
 Conversion behavior:
 
 - hex at truecolor/256 -> `Bun.color(..., "ansi-16m" | "ansi-256")`

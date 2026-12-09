@@ -96,6 +96,7 @@ function startFrame(options: PrepaintComposerOptions) {
 	initTheme({
 		symbolPreset: theme.symbolPreset,
 		colorBlindMode: theme.colorBlindMode,
+		colorDepth: theme.colorDepth,
 		dark: theme.darkTheme,
 		light: theme.lightTheme,
 		appearance: options.appearance ?? cached.appearance,

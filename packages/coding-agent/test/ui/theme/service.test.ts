@@ -16,6 +16,7 @@ import {
 	setTerminalAppearance,
 	setTerminalSymbolPreset,
 	setTheme,
+	setThemeColorDepth,
 	setThemeSlot,
 	stopThemeWatcher,
 	type ThemeChange,
@@ -41,6 +42,7 @@ beforeEach(() => {
 		light: "light",
 		symbolPreset: "unicode",
 		colorBlindMode: false,
+		colorDepth: "auto",
 		capabilities: DARK_TRUECOLOR,
 	});
 	changes = [];
@@ -55,7 +57,7 @@ afterEach(async () => {
 
 afterAll(() => {
 	// Preferences outlive a restart; leave the defaults for later test files.
-	initTheme({ dark: "dark", light: "light", symbolPreset: undefined, colorBlindMode: false });
+	initTheme({ dark: "dark", light: "light", symbolPreset: undefined, colorBlindMode: false, colorDepth: "auto" });
 });
 
 describe("theme service", () => {
@@ -65,6 +67,20 @@ describe("theme service", () => {
 
 		initTheme({ capabilities: { ...DARK_TRUECOLOR, truecolor: false, colors: 256, dark: false } });
 		expect([getCurrentThemeName(), currentTheme().dark, currentTheme().depth]).toEqual(["light", false, "256"]);
+	});
+
+	it("keeps truecolor when detection reports 16 colors, without overriding appearance", async () => {
+		const ansi = { ...DARK_TRUECOLOR, truecolor: false, colors: 16 };
+		initTheme({ colorDepth: "truecolor", capabilities: ansi });
+		expect(currentTheme().depth).toBe("truecolor");
+		expect(currentTheme().fgSgr("syntaxKeyword")).toStartWith("\x1b[38;2;");
+
+		await applyTerminalCapabilities({ ...ansi, dark: false });
+		expect([getCurrentThemeName(), currentTheme().depth]).toEqual(["light", "truecolor"]);
+
+		await setThemeColorDepth("auto");
+		expect([getCurrentThemeName(), currentTheme().depth]).toEqual(["light", "16"]);
+		expect(currentTheme().fgSgr("syntaxKeyword")).not.toStartWith("\x1b[38;2;");
 	});
 
 	it("follows appearance changes in auto mode as transient repaints", async () => {

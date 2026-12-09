@@ -113,10 +113,11 @@ function parseUi(
 	) {
 		return undefined;
 	}
-	const { symbolPreset, colorBlindMode, darkTheme, lightTheme } = value.theme;
+	const { symbolPreset, colorBlindMode, colorDepth, darkTheme, lightTheme } = value.theme;
 	if (
 		(symbolPreset !== undefined && (typeof symbolPreset !== "string" || !SYMBOL_PRESETS[symbolPreset])) ||
 		(colorBlindMode !== undefined && typeof colorBlindMode !== "boolean") ||
+		(colorDepth !== undefined && colorDepth !== "auto" && colorDepth !== "truecolor") ||
 		(darkTheme !== undefined && typeof darkTheme !== "string") ||
 		(lightTheme !== undefined && typeof lightTheme !== "string")
 	) {
@@ -133,7 +134,7 @@ function parseUi(
 			// Caches written before the setting existed start inline.
 			screen: (typeof screen === "string" ? SCREEN_MODES[screen] : undefined) ?? "inline",
 		},
-		theme: { symbolPreset, colorBlindMode, darkTheme, lightTheme } as ComposerThemePreferences,
+		theme: { symbolPreset, colorBlindMode, colorDepth, darkTheme, lightTheme } as ComposerThemePreferences,
 	};
 }
 

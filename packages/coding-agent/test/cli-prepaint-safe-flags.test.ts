@@ -29,6 +29,7 @@ test("collects overlays and applies the last valid prepaint override", () => {
 test.each([
 	["settings unrelated to the first frame", "tui:\n  maxFps: 60\nlsp:\n  diagnosticsOnWrite: false\n", false, true],
 	["nested prepaint settings", "tui:\n  screen: fullscreen\n", false, false],
+	["forced color depth", "tui:\n  colorDepth: truecolor\n", false, false],
 	["legacy scalar", "theme: my-custom-theme\n", false, false],
 	["settings via PI_CONFIG_FILES", "startup:\n  quiet: true\n", true, false],
 	["missing overlay", undefined, false, false],

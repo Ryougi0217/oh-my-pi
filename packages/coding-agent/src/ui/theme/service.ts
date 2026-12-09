@@ -27,7 +27,7 @@ export type { ThemeCapabilities } from "@oh-my-pi/pi-tui/theme/runtime";
 import type { ColorValue, SymbolPreset, ThemeJson } from "@oh-my-pi/pi-tui/theme/schema";
 import { type ResolvedTheme, resolveColorValue } from "@oh-my-pi/pi-tui/theme/theme";
 
-/** Theme preferences (the `theme.dark`, `theme.light`, `symbolPreset` and `colorBlindMode` settings). */
+/** Theme slots, symbols, and color preferences. */
 export interface ThemePreferences {
 	/** Theme for dark terminals in auto mode (default `dark`). */
 	readonly dark?: string;
@@ -35,7 +35,10 @@ export interface ThemePreferences {
 	readonly light?: string;
 	readonly symbolPreset?: SymbolPreset;
 	readonly colorBlindMode?: boolean;
+	readonly colorDepth?: ThemeColorDepth;
 }
+
+export type ThemeColorDepth = "auto" | "truecolor";
 
 /** How {@link initTheme} starts the service. */
 export interface ThemeInitOptions extends ThemePreferences {
@@ -93,6 +96,13 @@ function environmentCapabilities(): ThemeCapabilities {
 	});
 }
 
+/** Override only color depth, not the detected appearance or other terminal features. */
+function renderCapabilities(capabilities: ThemeCapabilities): ThemeCapabilities {
+	return preferences.colorDepth === "truecolor" && !capabilities.truecolor
+		? { ...capabilities, truecolor: true, colors: 16_777_216 }
+		: capabilities;
+}
+
 /**
  * Start (or restart) the service: auto mode, the slot the terminal's
  * appearance picks, loaded synchronously so the first paint already has it.
@@ -108,7 +118,7 @@ export function initTheme(options: ThemeInitOptions = {}): void {
 		{ ...preferences, symbolPreset: terminalSymbolPreset ?? preferences.symbolPreset },
 		publish,
 	);
-	controller.initSync(followed);
+	controller.initSync(renderCapabilities(followed));
 	if (watch) controller.watch();
 }
 
@@ -162,7 +172,7 @@ export async function applyTerminalCapabilities(capabilities: ThemeCapabilities)
 	ensureTheme();
 	followed = capabilities;
 	const before = untrack(currentTheme);
-	await controller!.applyCapabilities(capabilities);
+	await controller!.applyCapabilities(renderCapabilities(capabilities));
 	return untrack(currentTheme) !== before;
 }
 
@@ -170,6 +180,13 @@ export async function applyTerminalCapabilities(capabilities: ThemeCapabilities)
 export async function setTerminalAppearance(appearance: "dark" | "light"): Promise<boolean> {
 	ensureTheme();
 	return await applyTerminalCapabilities({ ...followed!, dark: appearance === "dark" });
+}
+
+/** Select the depth used for rendering without changing the terminal's reported capabilities. */
+export async function setThemeColorDepth(colorDepth: ThemeColorDepth): Promise<void> {
+	if (preferences.colorDepth === colorDepth) return;
+	preferences = { ...preferences, colorDepth };
+	if (followed) await controller?.applyCapabilities(renderCapabilities(followed));
 }
 
 /** Switch to `name` and leave auto mode. On failure the built-in `dark` theme is applied. */

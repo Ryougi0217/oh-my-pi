@@ -9,7 +9,7 @@ import { gitHelp as commandHelp } from "../cli/command-help";
 import { runGitTui } from "../cli/git-tui";
 import { Settings, settings } from "../config/settings";
 
-import { cfgColorBlindMode, cfgSymbolPreset, cfgThemeDark, cfgThemeLight } from "../modes/settings";
+import { cfgColorBlindMode, cfgSymbolPreset, cfgThemeDark, cfgThemeLight, cfgTuiColorDepth } from "../modes/settings";
 import { initTheme } from "../ui/theme/service";
 
 export default class Git extends Command {
@@ -40,6 +40,7 @@ export default class Git extends Command {
 		initTheme({
 			symbolPreset: cfgSymbolPreset.get(settings),
 			colorBlindMode: cfgColorBlindMode.get(settings),
+			colorDepth: cfgTuiColorDepth.get(settings),
 			dark: cfgThemeDark.get(settings),
 			light: cfgThemeLight.get(settings),
 		});

@@ -183,6 +183,7 @@ import {
 	cfgSymbolPreset,
 	cfgThemeDark,
 	cfgThemeLight,
+	cfgTuiColorDepth,
 	cfgTuiImeSafeCursor,
 	cfgTuiResizeScrollback,
 	cfgTuiScreen,
@@ -1942,6 +1943,7 @@ export async function runRootCommand(
 
 		const symbolPreset = cfgSymbolPreset.get(settingsInstance);
 		const colorBlindMode = cfgColorBlindMode.get(settingsInstance);
+		const colorDepth = cfgTuiColorDepth.get(settingsInstance);
 		const darkTheme = cfgThemeDark.get(settingsInstance);
 		const lightTheme = cfgThemeLight.get(settingsInstance);
 		logger.time("initTheme:final", initTheme, {
@@ -1949,6 +1951,7 @@ export async function runRootCommand(
 			appearance: getTerminalAppearance(),
 			symbolPreset,
 			colorBlindMode,
+			colorDepth,
 			dark: darkTheme,
 			light: lightTheme,
 		});
@@ -1960,7 +1963,7 @@ export async function runRootCommand(
 			vim: cfgTuiVimMode.get(settingsInstance),
 			imeSafeCursor: cfgTuiImeSafeCursor.get(settingsInstance),
 			screen: cfgTuiScreen.get(settingsInstance),
-			theme: { symbolPreset, colorBlindMode, darkTheme, lightTheme },
+			theme: { symbolPreset, colorBlindMode, colorDepth, darkTheme, lightTheme },
 		});
 
 		let hydrateLaunchModelCaches = modelRegistry.createStartupModelCacheHydrator();

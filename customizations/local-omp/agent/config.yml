@@ -54,6 +54,7 @@ theme:
   dark: dark-github-19.2.1
   light: obsidian
 tui:
+  colorDepth: truecolor
   colorfulMarkdown: false
 colorBlindMode: false
 secrets:

@@ -15,7 +15,7 @@ import { DEFAULT_MAX_FPS, parseMaxFps } from "../config/frame-rate";
 import { parseSpinnerInterval } from "../config/spinner-interval";
 import { formatKeyHint, formatKeyHints } from "../ui/keys/hints";
 import { setTightLayout } from "../ui/styles/terminal-padding";
-import { setColorBlindMode, setSymbolPreset, setThemeSlot } from "../ui/theme/service";
+import { setColorBlindMode, setSymbolPreset, setThemeColorDepth, setThemeSlot } from "../ui/theme/service";
 import {
 	DEFAULT_INLINE_IMAGE_COLUMNS,
 	DEFAULT_INLINE_IMAGE_ROWS,
@@ -140,6 +140,21 @@ export const cfgColorBlindMode = register({
 	},
 });
 effect(cfgColorBlindMode, setColorBlindMode);
+
+export const cfgTuiColorDepth = register({
+	id: "tui.colorDepth",
+	prepaint: true,
+	type: "enum",
+	values: ["auto", "truecolor"] as const,
+	default: "auto",
+	ui: {
+		tab: "appearance",
+		group: "Theme",
+		label: "Terminal Color Depth",
+		description: "Auto detects terminal color support. Truecolor always renders theme colors in 24-bit RGB.",
+	},
+});
+effect(cfgTuiColorDepth, setThemeColorDepth);
 
 // Composer
 export const cfgComposerShape = register({
